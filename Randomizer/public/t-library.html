@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomizer | Library</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="bar" id="nav"></header>
+  <main class="home">
+    <h1 class="pagetitle">Topic library</h1>
+    <!-- US-5 Add a topic -->
+    <section class="card" id="addCard">
+      <h2 id="formTitle">Add a topic or website</h2>
+      <form id="addForm" class="addform">
+        <div><label for="title">Topic title</label><input id="title" maxlength="60" placeholder="e.g. Volcanoes"></div>
+        <div><label for="category">Category</label><select id="category"></select></div>
+        <div class="full"><label for="description">Short description for students</label><input id="description" placeholder="e.g. Why volcanoes erupt and where they are found"></div>
+        <div class="full"><label for="link">Website link (optional)</label><input id="link" placeholder="https://..."></div>
+        <div class="full row" style="margin-top:14px"><button type="submit" id="addBtn">Add to library</button>
+          <button type="button" id="cancelEdit" class="secondary hidden">Cancel editing</button></div>
+      </form>
+      <div id="addMsg" class="msg" role="status"></div>
+    </section>
+
+    <!-- US-14 Write quiz questions (shown when a teacher clicks Questions on their topic) -->
+    <section class="card hidden" id="qCard">
+      <h2 id="qTitle">Quiz questions</h2>
+      <p class="sub">Up to 5 multiple-choice questions. Students earn 10 XP for each right answer.</p>
+      <ol id="qList" class="qlist"></ol>
+      <form id="qForm">
+        <label for="qPrompt">Question</label><input id="qPrompt" maxlength="160">
+        <div class="choices">
+          <label>Choices (pick the correct one)</label>
+          <div><input type="radio" name="qAns" value="0"><input class="ch" maxlength="60" placeholder="Choice 1"></div>
+          <div><input type="radio" name="qAns" value="1"><input class="ch" maxlength="60" placeholder="Choice 2"></div>
+          <div><input type="radio" name="qAns" value="2"><input class="ch" maxlength="60" placeholder="Choice 3"></div>
+          <div><input type="radio" name="qAns" value="3"><input class="ch" maxlength="60" placeholder="Choice 4"></div>
+        </div>
+        <div class="row" style="margin-top:10px"><button type="submit" id="qAdd">Add question</button>
+          <button type="button" id="qClose" class="secondary">Done</button></div>
+      </form>
+      <div id="qMsg" class="msg" role="status"></div>
+    </section>
+
+    <!-- US-4 Library, US-15 edit / remove own topics -->
+    <section class="card">
+      <h2>Library</h2>
+      <p class="sub">Topics you added can be edited, removed, and given quiz questions.</p>
+      <div id="libMsg" class="msg" role="status"></div>
+      <div class="cats" id="library"></div>
+    </section>
+  </main>
+  <script src="avatars.js"></script>
+  <script src="teacher.js"></script>
+  <script src="t-library.js"></script>
+</body>
+</html>

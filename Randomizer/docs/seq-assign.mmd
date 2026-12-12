@@ -1,0 +1,18 @@
+sequenceDiagram
+  title US-12 and US-13 Teacher assigns a topic, student sees it first
+  actor T as Teacher
+  participant TA as t-assignments.html
+  participant A as app.js (Express)
+  participant D as SQLite db
+  participant SP as student.html (Class Mode)
+  actor S as Student
+  T->>TA: Pick topic and due date, Assign
+  TA->>A: POST /api/assignments {topicId, dueDate}
+  A->>A: Check topic, date not past, not duplicate
+  A->>D: INSERT assignments
+  A-->>TA: 201 Assigned, due date
+  S->>SP: Sign in, open Class Mode
+  SP->>A: GET /api/student/assignments
+  A->>D: assignments + completions for this student
+  A-->>SP: list, soonest due first (daysLeft, done, myScore)
+  SP-->>S: "From your teacher" card above the wheel

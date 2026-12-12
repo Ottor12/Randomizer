@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomizer | Home Mode: Games</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="icon" href="data:,">
+</head>
+<body class="student">
+  <header class="bar" id="nav"></header>
+  <main class="home">
+    <div class="homehead">
+      <div><h1>Home Mode</h1><p class="sub" id="homeLine">Fun learning for home time. Everything here earns XP too.</p></div>
+      <nav class="hometabs" id="hometabs"></nav>
+    </div>
+    <!-- US-20 Learning games -->
+    <div class="gamegrid" id="gamePick">
+      <section class="card game">
+        <h2>Math Sprint</h2>
+        <p class="sub">Answer as many sums as you can in 60 seconds. 1 XP per right answer, up to 20 XP.</p>
+        <button id="mathStart">Start Math Sprint</button>
+      </section>
+      <section class="card game">
+        <h2>Word Scramble</h2>
+        <p class="sub">Unscramble 5 words using the clues. 5 XP per word, up to 20 XP.</p>
+        <button id="scrStart">Start Word Scramble</button>
+      </section>
+    </div>
+
+    <section class="card hidden" id="mathCard">
+      <div class="row spread"><h2>Math Sprint</h2><div class="timer" id="timer">60</div></div>
+      <div class="sprint">
+        <div class="problem" id="problem"></div>
+        <form id="mathForm" class="inline"><input id="mathAns" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button type="submit">Enter</button></form>
+        <p class="sub" id="mathCount">Right so far: 0</p>
+      </div>
+      <div id="mathResult" class="result hidden"></div>
+      <div class="row"><button id="mathBack" class="secondary hidden">Back to games</button></div>
+    </section>
+
+    <section class="card hidden" id="scrCard">
+      <h2>Word Scramble</h2>
+      <form id="scrForm" class="scrlist"></form>
+      <div class="row"><button id="scrCheck">Check my words</button><button id="scrBack" class="secondary hidden">Back to games</button></div>
+      <div id="scrResult" class="result hidden"></div>
+    </section>
+  </main>
+  <script src="avatars.js"></script>
+  <script src="student-common.js"></script>
+  <script src="home-games.js"></script>
+</body>
+</html>

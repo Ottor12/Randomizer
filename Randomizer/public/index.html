@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomizer | Sign in</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <!-- Line icons (drawn in SVG, one color, no emoji) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-2.5 5 2.5-1.5-7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7M8 11h7"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></symbol>
+    <symbol id="i-family" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0111 0M13.5 20a4 4 0 017.5 0"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-student" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></symbol>
+    <symbol id="i-teacher" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4M7 9h6M7 12h10"/></symbol>
+  </svg>
+
+  <header class="bar"><div class="logo">Randomizer</div></header>
+  <main class="landing">
+    <div class="hero">
+      <h1>Randomizer</h1>
+      <p class="tagline">Spin. Learn. Level up.</p>
+    </div>
+
+    <section class="signin">
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabStudent" class="tab active"><svg class="ic sm"><use href="#i-student"/></svg> Student</button>
+        <button type="button" id="tabTeacher" class="tab"><svg class="ic sm"><use href="#i-teacher"/></svg> Teacher</button>
+      </div>
+
+      <!-- US-7 Student sign in -->
+      <form id="studentForm">
+        <label for="code">Class code</label><input id="code" maxlength="10" autocomplete="off" placeholder="e.g. ROOM4B">
+        <label for="pin">PIN</label><input id="pin" maxlength="4" inputmode="numeric" type="password" autocomplete="off">
+        <div style="margin-top:16px"><button type="submit" id="studentBtn" class="wide">Let's go</button></div>
+      </form>
+
+      <!-- US-1 Teacher sign in -->
+      <form id="loginForm" class="hidden">
+        <label for="username">Username</label><input id="username" name="username" autocomplete="username">
+        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password">
+        <div style="margin-top:16px"><button type="submit" id="signInBtn" class="wide">Sign in</button></div>
+      </form>
+
+      <div id="message" class="msg" role="alert"></div>
+      <p class="hint">Demo: ROOM4B / PIN 1468<br>Teacher: ms.ottor / class123</p>
+    </section>
+
+    <div class="tiles4">
+      <div><svg class="ic"><use href="#i-wheel"/></svg>Spin the wheel</div>
+      <div><svg class="ic"><use href="#i-star"/></svg>Earn XP</div>
+      <div><svg class="ic"><use href="#i-badge"/></svg>Collect badges</div>
+      <div><svg class="ic"><use href="#i-book"/></svg>Teacher topics</div>
+    </div>
+    <p class="soonline">Coming soon:
+      <span><svg class="ic sm"><use href="#i-speaker"/></svg> Read aloud</span>
+      <span><svg class="ic sm"><use href="#i-family"/></svg> Parents</span>
+      <span><svg class="ic sm"><use href="#i-flag"/></svg> Challenges</span>
+    </p>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

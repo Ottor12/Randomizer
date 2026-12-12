@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomizer | Students</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="bar" id="nav"></header>
+  <main class="home">
+    <div class="pagetitle"><h1>Students</h1><div class="row"><button class="secondary" id="classToggle">Add a class</button><button id="addToggle">Add a student</button></div></div>
+
+    <!-- US-25 Add a class -->
+    <section class="card hidden" id="classCard">
+      <h2>Add a class</h2>
+      <p class="sub">Each class gets its own join code. Switch classes with the menu at the top right.</p>
+      <form id="classForm" class="addform three">
+        <div><label for="className">Class name</label><input id="className" maxlength="20" placeholder="e.g. Room 6C"></div>
+        <div><label for="classGrade">Grade</label><select id="classGrade"><option>Grade 3</option><option selected>Grade 4</option><option>Grade 5</option><option>Grade 6</option></select></div>
+        <div class="full"><button type="submit">Add class</button></div>
+      </form>
+      <div id="classMsg" class="msg" role="status"></div>
+    </section>
+
+    <!-- US-6 Add a student -->
+    <section class="card hidden accent-blue" id="addCard">
+      <h2>Add a student</h2>
+      <p class="sub">Each student gets a student ID and a 4-digit PIN. They sign in with the class code and their PIN. PINs are stored safely as a code, so write the PIN down: you can reset it but not look it up.</p>
+      <form id="studentForm" class="addform three">
+        <div><label for="firstName">First name</label><input id="firstName" maxlength="20" placeholder="e.g. Tolu"></div>
+        <div><label for="middleName">Middle name (optional)</label><input id="middleName" maxlength="20"></div>
+        <div><label for="lastName">Last name</label><input id="lastName" maxlength="20" placeholder="e.g. Adeyemi"></div>
+        <div class="full"><button type="submit" id="addStudentBtn">Add student</button></div>
+      </form>
+      <div id="studentMsg" class="msg" role="status"></div>
+    </section>
+
+    <!-- US-2 Class progress -->
+    <section class="card">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search by name or ID" aria-label="Search students">
+        <div class="seg" id="filter">
+          <button type="button" data-f="all" class="on">All</button>
+          <button type="button" data-f="nudge">Needs a nudge</button>
+          <button type="button" data-f="ok">On track</button>
+        </div>
+        <span class="sub" id="count"></span>
+      </div>
+      <div id="rosterMsg" class="msg" role="status"></div>
+      <div class="tablewrap"><table id="roster" class="zebra sticky"></table></div>
+    </section>
+  </main>
+  <script src="avatars.js"></script>
+  <script src="teacher.js"></script>
+  <script src="t-students.js"></script>
+</body>
+</html>

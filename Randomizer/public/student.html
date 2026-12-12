@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomizer | Class Mode</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="icon" href="data:,">
+</head>
+<body class="student">
+  <header class="bar" id="nav"></header>
+
+  <main class="home">
+    <!-- US-13 Assigned by my teacher (shown first) -->
+    <section class="card assigned" id="assignCard">
+      <h2>From your teacher</h2>
+      <p class="sub">Do these first. Each one has a due date.</p>
+      <div id="assignList" class="assignlist"></div>
+    </section>
+
+    <!-- US-10 My level, streak and badges -->
+    <section class="card me">
+      <div>
+        <h1 id="hi">Hi!</h1>
+        <p class="sub" id="room"></p>
+      </div>
+      <div class="levelbox">
+        <div class="big" id="level">Level 1</div>
+        <div class="xpbar wide"><i id="xpFill" style="width:0%"></i></div>
+        <div class="sub" id="xpLine"></div>
+      </div>
+      <div class="statgrid">
+        <div><div class="n" id="streak">0</div><div class="l">Day streak</div></div>
+        <div><div class="n" id="done">0</div><div class="l">Topics done</div></div>
+      </div>
+      <div class="full">
+        <span class="sub">Badges: </span><span id="badges"></span>
+      </div>
+    </section>
+
+    <!-- US-8 Spin the wheel -->
+    <section class="card" id="spinCard">
+      <h2>Spin the wheel</h2>
+      <p class="sub">The wheel picks your next topic. You get 2 re-spins, and they come back when you finish a topic.</p>
+      <div class="wheelarea">
+        <div class="wheelwrap">
+          <div class="pointer" aria-hidden="true"></div>
+          <svg id="wheel" viewBox="-110 -110 220 220" role="img" aria-label="Category wheel"></svg>
+          <button id="spinBtn" class="spinhub" aria-label="Spin the wheel">SPIN</button>
+        </div>
+        <div class="wheelside">
+          <div id="respins" class="respins"></div>
+          <div id="topicBox" class="topicbox hidden">
+            <div class="sub" id="tCat"></div>
+            <h3 id="tTitle"></h3>
+            <p id="tDesc"></p>
+            <p class="sub" id="tDone"></p>
+            <p class="choose">Your call:</p>
+            <div class="row">
+              <button id="quizBtn">Take the quiz</button>
+              <button id="exploreBtn">I explored this</button>
+              <a id="tLink" class="btnlink" target="_blank" rel="noopener">Open website</a>
+              <button id="respinBtn" class="secondary">Spin again</button>
+            </div>
+            <div id="exploreMsg" class="msg" role="status"></div>
+          </div>
+          <p id="wheelHint" class="sub">Press SPIN to find out what you'll explore.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- US-9 Quiz -->
+    <section class="card hidden" id="quizCard">
+      <h2 id="quizTitle">Quiz</h2>
+      <p class="sub">Each right answer is worth 10 XP.</p>
+      <form id="quizForm"></form>
+      <button id="submitQuiz">Check my answers</button>
+      <div id="quizMsg" class="msg" role="status"></div>
+      <div id="result" class="result hidden"></div>
+    </section>
+
+    <!-- US-10 Progress by category -->
+    <section class="card">
+      <h2>My categories</h2>
+      <table><thead><tr><th>Category</th><th>Topics done</th><th></th></tr></thead><tbody id="catRows"></tbody></table>
+    </section>
+  </main>
+  <script src="avatars.js"></script>
+  <script src="student-common.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>

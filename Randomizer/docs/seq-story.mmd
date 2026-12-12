@@ -1,0 +1,21 @@
+sequenceDiagram
+  title US-19 Student reads a story in Home Mode and earns XP
+  actor S as Student
+  participant P as home-stories.html
+  participant A as app.js (Express)
+  participant D as SQLite db
+  S->>P: Click Home Mode, pick a story
+  P->>A: GET /api/student/stories/:id
+  A->>D: SELECT story
+  A-->>P: paragraphs + 2 questions (no answers)
+  S->>P: Choose answers, Check my answers
+  P->>A: POST /api/student/stories/:id {answers}
+  A->>A: Grade on the server
+  A->>D: Read before? (home_activity)
+  alt First time
+    A->>D: recordHome: add XP, log activity, update streak
+  else Read before
+    A->>D: log activity, 0 XP
+  end
+  A-->>P: results, xpEarned, level, newBadges
+  P-->>S: Green / red answers, +XP, sound, level chip

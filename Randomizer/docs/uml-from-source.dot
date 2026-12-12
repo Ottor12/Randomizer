@@ -1,0 +1,36 @@
+digraph UML {
+  rankdir=TB; nodesep=0.35; ranksep=0.6;
+  node [shape=record, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, arrowhead=none];
+  label="UML class diagram generated from source code (src/db.js, src/app.js, src/seed.js)"; labelloc=t; fontname="Helvetica-Bold";
+  subgraph cluster_data { label="Entity classes (database tables)"; style=rounded; color="#888888";
+    teachers [label="{Teachers|- id: INTEGER\l- username: TEXT\l- display_name: TEXT\l- password_hash: TEXT\l}"];
+    homerooms [label="{Homerooms|- id: INTEGER\l- name: TEXT\l- grade: TEXT\l- join_code: TEXT\l- teacher_id: INTEGER\l- gradebook_url: TEXT\l}"];
+    students [label="{Students|- id: INTEGER\l- homeroom_id: INTEGER\l- first_name: TEXT\l- pin: TEXT\l- xp: INTEGER\l- streak_days: INTEGER\l- last_active: DATE\l- active_topic_id: INTEGER\l- respins_left: INTEGER\l}"];
+    categories [label="{Categories|- id: INTEGER\l- name: TEXT\l}"];
+    topics [label="{Topics|- id: INTEGER\l- category_id: INTEGER\l- title: TEXT\l- description: TEXT\l- link: TEXT\l- added_by: INTEGER\l- created_at: DATETIME\l}"];
+    questions [label="{Questions|- id: INTEGER\l- topic_id: INTEGER\l- prompt: TEXT\l- choices: TEXT\l- answer: INTEGER\l}"];
+    completions [label="{Completions|- student_id: INTEGER\l- topic_id: INTEGER\l- score: INTEGER\l- completed_at: DATETIME\l}"];
+    assignments [label="{Assignments|- id: INTEGER\l- homeroom_id: INTEGER\l- topic_id: INTEGER\l- due_date: DATE\l- created_at: DATETIME\l}"];
+    stories [label="{Stories|- id: INTEGER\l- title: TEXT\l- category: TEXT\l- body: TEXT\l- questions: TEXT\l}"];
+    home_activity [label="{Home_activity|- id: INTEGER\l- student_id: INTEGER\l- kind: TEXT\l- item_id: INTEGER\l- score: INTEGER\l- xp: INTEGER\l- created_at: DATETIME\l}"];
+  }
+  subgraph cluster_code { label="Control classes (modules)"; style=rounded; color="#888888";
+    mod_app [label="{\<\<module\>\> app.js|+ badgesFor()\l+ isWebLink()\l+ createApp()\l+ studentStats()\l+ topicFor()\l+ finishSpin()\l+ markActive()\l+ badgeNames()\l+ topicFormError()\l+ assignmentRows()\l+ gradeData()\l+ recordHome()\l+ scramble()\l+ levelFor()\l+ makePin()\l+ wrap()\l+ requireTeacher()\l+ requireStudent()\l+ myRoom()\l+ myTopic()\l+ myStudent()\l+ avg()\l+ importRows()\l+ csvCell()\l+ rnd()\l+ POST /api/login\l+ POST /api/logout\l+ GET /api/me\l+ GET /api/home\l+ GET /api/library\l+ POST /api/topics\l+ POST /api/students\l+ DELETE /api/students/:id\l+ GET /api/students/:id/pin\l+ POST /api/student/login\l+ POST /api/student/logout\l+ GET /api/student/me\l+ GET /api/student/categories\l+ POST /api/student/spin\l+ GET /api/student/topics/:id/quiz\l+ POST /api/student/topics/:id/quiz\l+ POST /api/student/topics/:id/explore\l+ GET /api/students/:id/detail\l+ GET /api/assignments\l+ POST /api/assignments\l+ DELETE /api/assignments/:id\l+ GET /api/student/assignments\l+ GET /api/topics/:id/questions\l+ POST /api/topics/:id/questions\l+ DELETE /api/questions/:id\l+ PUT /api/topics/:id\l+ DELETE /api/topics/:id\l+ GET /api/grades\l+ GET /api/grades/export.csv\l+ GET /api/grades/export.xlsx\l+ PUT /api/gradebook\l+ GET /api/student/home\l+ GET /api/student/stories\l+ GET /api/student/stories/:id\l+ POST /api/student/stories/:id\l+ GET /api/student/games/math\l+ POST /api/student/games/math\l+ GET /api/student/games/scramble\l+ POST /api/student/games/scramble\l}"];
+    mod_db [label="{\<\<module\>\> db.js|+ openDb()\l+ exec()\l}"];
+    mod_seed [label="{\<\<module\>\> seed.js|+ seedIfEmpty()\l}"];
+  }
+  teachers -> homerooms [taillabel="1", headlabel="*", label="teacher_id"];
+  homerooms -> students [taillabel="1", headlabel="*", label="homeroom_id"];
+  topics -> students [taillabel="1", headlabel="*", label="active_topic_id"];
+  categories -> topics [taillabel="1", headlabel="*", label="category_id"];
+  teachers -> topics [taillabel="1", headlabel="*", label="added_by"];
+  topics -> questions [taillabel="1", headlabel="*", label="topic_id"];
+  students -> completions [taillabel="1", headlabel="*", label="student_id"];
+  topics -> completions [taillabel="1", headlabel="*", label="topic_id"];
+  homerooms -> assignments [taillabel="1", headlabel="*", label="homeroom_id"];
+  topics -> assignments [taillabel="1", headlabel="*", label="topic_id"];
+  students -> home_activity [taillabel="1", headlabel="*", label="student_id"];
+  mod_app -> mod_db [style=dashed, arrowhead=open, label="uses"];
+  mod_seed -> mod_db [style=dashed, arrowhead=open, label="uses"];
+}

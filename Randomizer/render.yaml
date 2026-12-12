@@ -1,0 +1,18 @@
+# Render Blueprint: one free web service for Randomizer
+services:
+  - type: web
+    name: randomizer
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: RANDOMIZER_PIN_KEY
+        generateValue: true   # demo PINs are hashed with this key when the app seeds on first start

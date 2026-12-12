@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomizer | My Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="icon" href="data:,">
+</head>
+<body class="student">
+  <header class="bar" id="nav"></header>
+  <main class="home">
+    <!-- Profile hero: avatar, name, rank, level -->
+    <section class="card mehero" id="hero">
+      <div class="meavatar" id="bigAvatar"></div>
+      <div class="meinfo">
+        <h1 id="hi">Hi!</h1>
+        <div class="sub" id="fullName"></div>
+        <div class="row tight"><span class="rankpill" id="rankPill"></span><span class="lvl" id="levelLine"></span></div>
+        <div class="xpbar wide"><i id="xpFill"></i></div>
+        <div class="sub" id="xpLine"></div>
+        <p class="highlight" id="highlight"></p>
+      </div>
+      <div class="mego">
+        <a class="gobtn class" href="student.html">Class Mode<small>Spin, quizzes, assignments</small></a>
+        <a class="gobtn home" href="home-stories.html">Home Mode<small>Stories, games, fun links</small></a>
+        <button class="secondary" id="lookBtn">Change my look</button>
+      </div>
+    </section>
+
+    <!-- Avatar picker -->
+    <section class="card hidden" id="lookCard">
+      <h2>Change my look</h2>
+      <p class="sub">Pick an icon and a color. Your name stays the same.</p>
+      <div class="pickgrid" id="iconPick"></div>
+      <div class="swatches" id="colorPick"></div>
+      <div class="row"><button id="lookSave">Save</button><button class="secondary" id="lookCancel">Cancel</button><span id="lookMsg" class="msg"></span></div>
+    </section>
+
+    <div class="tiles metiles">
+      <div class="tile c1"><div class="n" id="tXp">0</div><div class="l">Total XP</div></div>
+      <div class="tile c2"><div class="n" id="tStreak">0</div><div class="l">Day streak</div></div>
+      <div class="tile c3"><div class="n" id="tTopics">0</div><div class="l">Topics done</div></div>
+      <div class="tile c4"><div class="n" id="tBadges">0</div><div class="l">Badges</div></div>
+      <div class="tile c5"><div class="n" id="tStories">0</div><div class="l">Stories read</div></div>
+      <div class="tile c6"><div class="n" id="tGames">0</div><div class="l">Games played</div></div>
+    </div>
+
+    <div class="cols2">
+      <section class="card">
+        <h2>My rank</h2>
+        <p class="sub">Every 100 XP is a new level. New levels unlock new ranks.</p>
+        <ol class="ladder" id="ladder"></ol>
+      </section>
+      <section class="card">
+        <h2>My badges</h2>
+        <p class="sub">Gray ones are still waiting for you.</p>
+        <div class="badgegrid" id="badgeGrid"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>My progress by category</h2>
+      <div class="catgrid" id="catGrid"></div>
+    </section>
+
+    <div class="cols2">
+      <section class="card">
+        <h2>From my teacher</h2>
+        <div id="assignSum"></div>
+        <h2 class="mt">Recent activity</h2>
+        <ul class="recent" id="recent"></ul>
+      </section>
+      <section class="card">
+        <h2>Class top 5</h2>
+        <p class="sub">Only students who choose to join are shown.</p>
+        <ol class="board" id="board"></ol>
+        <label class="check"><input type="checkbox" id="boardToggle"> Show me on the class top 5</label>
+      </section>
+    </div>
+  </main>
+  <script src="avatars.js"></script>
+  <script src="student-common.js"></script>
+  <script src="me.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+digraph UC {
+  rankdir=LR; graph [fontname="Helvetica", label="Randomizer use case diagram (Iteration 3)", labelloc=t, fontsize=16, nodesep=0.25, ranksep=1.2];
+  node [fontname="Helvetica", fontsize=11]; edge [arrowhead=none, fontname="Helvetica", fontsize=10];
+  Teacher [shape=box, style=rounded, label="Teacher"];
+  Student [shape=box, style=rounded, label="Student"];
+  Gradebook [shape=box, style="rounded,dashed", label="School gradebook\n(outside system)"];
+  subgraph cluster_sys { label="Randomizer"; style=rounded; color=gray;
+    node [shape=ellipse];
+    t1 [label="US-1 Sign in"]; t2 [label="US-2,3 See class progress + nudges"]; t4 [label="US-6 Add / remove students"];
+    t5 [label="US-4,5 Browse / add topics"]; t11 [label="US-11 Student detail page", style=bold];
+    t12 [label="US-12 Assign topic + due date", style=bold]; t14 [label="US-14 Write quiz questions", style=bold];
+    t15 [label="US-15 Edit / remove own topic", style=bold]; t16 [label="US-16 Grades + export CSV / Excel", style=bold];
+    t17 [label="US-17 Link school gradebook", style=bold];
+    s7 [label="US-7 Sign in with class code"]; s8 [label="US-8 Spin the wheel"]; s9 [label="US-9 Take quiz / explore"];
+    s10 [label="US-10 See level and badges"]; s13 [label="US-13 See assigned topics first", style=bold];
+    s18 [label="US-18 Switch Class / Home Mode", style=bold]; s19 [label="US-19 Read stories", style=bold];
+    s20 [label="US-20 Play learning games", style=bold];
+  }
+  Teacher -> {t1 t2 t4 t5 t11 t12 t14 t15 t16 t17};
+  {s7 s8 s9 s10 s13 s18 s19 s20} -> Student [dir=none];
+  t16 -> Gradebook [style=dashed, label="import file"]; t17 -> Gradebook [style=dashed];
+}

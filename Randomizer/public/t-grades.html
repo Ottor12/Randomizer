@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomizer | Grades</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="bar" id="nav"></header>
+  <main class="home">
+    <h1 class="pagetitle">Grades</h1>
+    <!-- US-16 Grades and export -->
+    <section class="card">
+      <div class="row spread">
+        <div><h2>Class grades by category</h2><p class="sub">Average of each student's best quiz scores. Home Mode is not graded.</p></div>
+        <div class="row">
+          <a class="btnlink" id="csvBtn" href="/api/grades/export.csv">Export CSV</a>
+          <a class="btnlink" id="xlsxBtn" href="/api/grades/export.xlsx">Export Excel</a>
+          <a class="btnlink" id="orBtn" href="/api/grades/oneroster.zip" title="OneRoster 1.1 CSV bundle for PowerSchool, Google Classroom and Canvas">Export OneRoster</a>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search by name or ID" aria-label="Search grades">
+        <span class="legend"><span class="score sc-hi">85+</span><span class="score sc-mid">70 to 84</span><span class="score sc-lo">under 70</span></span>
+        <span class="sub" id="count"></span>
+      </div>
+      <div class="tablewrap"><table id="gTable" class="zebra sticky grades"></table></div>
+    </section>
+    <!-- US-17 School gradebook -->
+    <section class="card">
+      <h2>School gradebook</h2>
+      <p class="sub">Save your school gradebook's web address. Export the CSV, then upload it there: it has one row per student per topic (Student ID, Last name, First name, Middle name, Class, Assignment, Category, Score, Completed).</p>
+      <form id="gbForm" class="inline">
+        <div><label for="gbUrl">Gradebook link</label><input id="gbUrl" placeholder="https://yourschool.example/gradebook"></div>
+        <button type="submit" id="gbSave">Save link</button>
+        <a class="btnlink hidden" id="gbOpen" target="_blank" rel="noopener">Open school gradebook</a>
+      </form>
+      <div id="gbMsg" class="msg" role="status"></div>
+      <p class="soonline left">OneRoster is the standard format school systems like PowerSchool, Google Classroom and Canvas import. A live two-way sync needs the school's API keys and is the next step.</p>
+    </section>
+  </main>
+  <script src="avatars.js"></script>
+  <script src="teacher.js"></script>
+  <script src="t-grades.js"></script>
+</body>
+</html>

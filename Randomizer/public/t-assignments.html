@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomizer | Assignments</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="bar" id="nav"></header>
+  <main class="home">
+    <h1 class="pagetitle">Assignments</h1>
+    <!-- US-12 Assign a topic with a due date -->
+    <section class="card">
+      <h2>Assign a topic</h2>
+      <p class="sub">Assigned topics show at the top of every student's Class Mode page.</p>
+      <form id="assignForm" class="inline">
+        <div><label for="aTopic">Topic</label><select id="aTopic"></select></div>
+        <div style="max-width:200px"><label for="aDue">Due date</label><input id="aDue" type="date"></div>
+        <button type="submit" id="assignBtn">Assign</button>
+      </form>
+      <div id="assignMsg" class="msg" role="status"></div>
+    </section>
+    <section class="card">
+      <h2>Current assignments</h2>
+      <table class="zebra"><thead><tr><th>Topic</th><th>Category</th><th>Due</th><th>Finished</th><th></th></tr></thead><tbody id="aRows"></tbody></table>
+      <div id="aMsg" class="msg" role="status"></div>
+    </section>
+  </main>
+  <script src="avatars.js"></script>
+  <script src="teacher.js"></script>
+  <script src="t-assignments.js"></script>
+</body>
+</html>

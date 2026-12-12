@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomizer | Home Mode: Stories</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="icon" href="data:,">
+</head>
+<body class="student">
+  <header class="bar" id="nav"></header>
+  <main class="home">
+    <div class="homehead">
+      <div><h1>Home Mode</h1><p class="sub" id="homeLine">Fun learning for home time. Everything here earns XP too.</p></div>
+      <nav class="hometabs" id="hometabs"></nav>
+    </div>
+    <!-- US-19 Stories -->
+    <section class="card" id="shelf">
+      <h2>Story shelf</h2>
+      <p class="sub">Read a short story, then answer 2 questions. 10 XP for each right answer the first time you read it.</p>
+      <div class="storygrid" id="storyGrid"></div>
+    </section>
+    <section class="card hidden" id="reader">
+      <div class="sub" id="sCat"></div>
+      <h2 id="sTitle"></h2>
+      <div id="sBody" class="storybody"></div>
+      <h3>Did you get it?</h3>
+      <form id="sForm"></form>
+      <div class="row"><button id="sCheck">Check my answers</button><button id="sBack" class="secondary">Back to the shelf</button></div>
+      <div id="sMsg" class="msg" role="status"></div>
+      <div id="sResult" class="result hidden"></div>
+    </section>
+  </main>
+  <script src="avatars.js"></script>
+  <script src="student-common.js"></script>
+  <script src="home-stories.js"></script>
+</body>
+</html>

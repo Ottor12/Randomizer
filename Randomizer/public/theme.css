@@ -1,0 +1,97 @@
+/* Randomizer calm theme (Iteration 3 polish). Fewer colors at once.
+   Change the palette by editing these 5 values. */
+:root {
+  --head: #22344f;     /* top bar: navy */
+  --accent: #d9694c;   /* buttons, links, bars, highlights: coral */
+  --page: #faf7f2;     /* page background: cream */
+  --home: #3d8a8a;     /* Home Mode accent: sea green */
+  --soft: #fbe9e3;     /* light tint of the accent */
+  --line: #e4e2dc;     /* card borders */
+}
+body.teacher, body.memode, body.classmode { background: var(--page); }
+body.teacher .bar, body.student .bar, body.classmode .bar { background: var(--head); }
+body.homemode .bar { background: var(--head); }
+body.homemode .modeswitch a.on { color: var(--home); }
+body.classmode .modeswitch a.on, body.memode .modeswitch a.on { color: var(--head); }
+body.teacher .tnav a.on { color: var(--head); }
+button:not(.ghost):not(.secondary):not(.link):not(.tab):not(.pick):not(.swatch):not(.storycard):not(.seg button) { background: var(--accent); }
+body.homemode button:not(.ghost):not(.secondary):not(.link):not(.pick):not(.swatch):not(.storycard) { background: var(--home); }
+button.secondary, .btnlink { color: var(--accent); border-color: var(--accent); }
+a { color: var(--accent); }
+.person a, .person b { color: #2d2f33; }
+.card, body.teacher .card, body.classmode .card, body.homemode .card { border-color: var(--line); box-shadow: none; }
+/* Tiles: white, one thin accent line */
+.tile, .tile.c1, .tile.c2, .tile.c3, .tile.c4, .tile.c5, .tile.c6 { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); }
+.tile.c4 { border-left-color: #c46a5e; }
+/* Cards: no colored top borders */
+.accent-red, .accent-blue, .accent-purple { border-top: 1px solid var(--line) !important; }
+.mehero, .profile { border-top: 4px solid var(--accent) !important; }
+.catcard { border-top: 1px solid var(--line) !important; }
+.cat { border-top: 1px solid var(--line) !important; }
+.storycard, .linkcard, .assign { background: #fff !important; }
+/* Banner: plain */
+.band { background: #fff; color: #2d2f33; border: 1px solid var(--line); border-left: 6px solid var(--accent); }
+.codebox { background: var(--soft); color: #2d2f33; }
+/* Ranks and pills in one accent */
+.rankpill { background: var(--accent) !important; }
+.ranktag { color: var(--accent) !important; border-color: var(--accent) !important; }
+.ladder .rdot { background: var(--accent) !important; opacity: .35; }
+.ladder li.now .rdot { opacity: 1; } .ladder li.locked .rdot { background: #d5d3cc !important; opacity: 1; }
+.ladder li.now { background: var(--soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.ladder .you { color: var(--accent); }
+.highlight { background: var(--soft); border-left-color: var(--accent); color: #23403c; }
+.pill.soon { background: var(--soft); color: var(--accent); }
+.pill.ok { background: #edf3ea; color: #4f7346; } .pill.late { background: #f7e8e5; color: #9a4a40; }
+.bcard.earned { background: var(--soft); color: var(--accent); border-color: transparent; }
+.bcard.earned b { color: #2d2f33; }
+.bcount, .badge, body.student .badge { background: var(--soft); color: var(--accent); border-color: transparent; }
+.xpbar i, .hbar .track i { background: var(--accent) !important; }
+.catdot { opacity: .85; }
+.place { background: var(--soft); color: var(--accent); }
+.gobtn.class { background: var(--accent); } .gobtn.home { background: var(--home); }
+.seg button.on { background: var(--head); } .seg button { color: var(--head); }
+/* Softer grade colors */
+.sc-hi { background: #e5f0e1; color: #3d6334; } .sc-mid { background: #f6efd9; color: #7a6223; } .sc-lo { background: #f5e3e0; color: #8c3e35; }
+.chip { background: #ffffff1f; }
+.dot { border-color: var(--accent); } .dot.on { background: var(--accent); }
+#hometabs a { color: var(--home); border-color: #d9d4e6; } #hometabs a.on { background: var(--home); border-color: var(--home); color: #fff; }
+.homehead h1, .game h2, .linkcard b, .minitiles b { color: #2d2f33; }
+.minitiles div { background: var(--soft); }
+.tnav a { color: #dfe3e8; }
+
+/* ---------- Number rows ---------- */
+/* Teachers: one strip with thin dividers */
+body.teacher .tiles { display: flex; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 0; }
+body.teacher .tile { flex: 1; border: 0; border-right: 1px solid var(--line); border-radius: 0; background: transparent; text-align: center; padding: 4px 8px; }
+body.teacher .tile:last-child { border-right: 0; }
+body.teacher .tile .n { color: var(--head); }
+body.teacher .tile.c4 .n { color: var(--accent); }
+
+/* Students (My Home): number bubbles that float in and land */
+body.memode .tiles { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 14px; position: relative; }
+body.memode .tile { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; padding: 0; }
+body.memode .tile .n { width: 88px; height: 88px; border-radius: 50%; background: #fff; border: 3px solid var(--accent);
+  display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--head); box-shadow: 0 4px 10px #22344f1a; }
+body.memode .tile .l { margin-top: 6px; text-align: center; }
+body.memode .tile.float { animation: bob var(--bob, 1.6s) ease-in-out infinite alternate; }
+body.memode .tile.land { transition: transform 0.9s cubic-bezier(.2, 1.4, .4, 1); }
+body.memode .tile .l { transition: opacity .4s; }
+body.memode .tile.float .l { opacity: 0; }
+body.memode .tile.done .n { animation: pop .35s ease-out; }
+@keyframes bob { from { translate: 0 -6px; } to { translate: 0 6px; } }
+@keyframes pop { 50% { scale: 1.12; } }
+@media (max-width: 760px) { body.teacher .tiles { flex-wrap: wrap; } body.teacher .tile { flex: 1 1 45%; border-right: 0; padding: 8px; } }
+
+/* ---------- Iteration 4 ---------- */
+body.teacher .tiles.four { grid-template-columns: repeat(4, 1fr); }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart rect.grow { transform-box: fill-box; transform-origin: bottom; animation: grow .7s ease-out both; }
+.chart polyline.draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 1.4s ease-out forwards; }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+#roomPick { width: auto; margin: 0 6px 0 0; padding: 5px 8px; border-radius: 6px; border: 1px solid #ffffff66; background: #ffffff1a; color: #fff; font-size: 14px; }
+#roomPick option { color: #222; }
+@media print { .bar, .pagetitle button { display: none; } }
+@media (prefers-reduced-motion: reduce) { .chart rect.grow, .chart polyline.draw { animation: none; stroke-dashoffset: 0; } }
+
+.seg button { background: #fff; } .seg button.on { color: #fff; }

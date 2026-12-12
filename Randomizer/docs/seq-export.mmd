@@ -1,0 +1,19 @@
+sequenceDiagram
+  title US-16 Teacher exports grades to the school gradebook
+  actor T as Teacher
+  participant P as t-grades.html
+  participant A as app.js (Express)
+  participant D as SQLite db
+  participant G as School gradebook
+  T->>P: Open Grades page
+  P->>A: GET /api/grades
+  A->>A: requireTeacher (session check)
+  A->>D: completions + topics + students (my homeroom)
+  D-->>A: rows
+  A-->>P: grid by category, class average, gradebookUrl
+  T->>P: Click Export Excel
+  P->>A: GET /api/grades/export.xlsx
+  A->>D: importRows(room)
+  D-->>A: one row per student per topic
+  A-->>P: .xlsx file (Gradebook import + Summary)
+  T->>G: Upload the file (outside Randomizer)

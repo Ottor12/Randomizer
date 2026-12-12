@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomizer | Student detail</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="bar" id="nav"></header>
+  <main class="home">
+    <p><a href="t-students.html">Back to Students</a></p>
+    <!-- US-11 Student detail -->
+    <section class="card profile" id="profile">
+      <div id="pAvatar"></div>
+      <div class="pinfo">
+        <h1 id="sName">Student</h1>
+        <div class="sub" id="sMeta"></div>
+        <div class="row tight" id="sTags"></div>
+      </div>
+      <div class="pbadges" id="dBadges"></div>
+    </section>
+    <div class="tiles five">
+      <div class="tile c1"><div class="n" id="dLevel"></div><div class="l">Level</div></div>
+      <div class="tile c2"><div class="n" id="dXp"></div><div class="l">Total XP</div></div>
+      <div class="tile c3"><div class="n" id="dStreak"></div><div class="l">Day streak</div></div>
+      <div class="tile c5"><div class="n" id="dAvg"></div><div class="l">Average quiz score</div></div>
+      <div class="tile c6"><div class="n" id="dHomeXp"></div><div class="l">Home Mode XP</div></div>
+    </div>
+    <div class="cols2">
+      <section class="card">
+        <h2>Assignments</h2>
+        <table class="zebra"><thead><tr><th>Topic</th><th>Due</th><th>Status</th></tr></thead><tbody id="dAssign"></tbody></table>
+      </section>
+      <section class="card">
+        <h2>Home Mode</h2>
+        <p class="sub">Fun learning done at home. Not part of class grades.</p>
+        <div class="minitiles" id="dHome"></div>
+      </section>
+    </div>
+    <section class="card">
+      <h2>Topics finished</h2>
+      <table class="zebra"><thead><tr><th>Category</th><th>Topic</th><th>Best score</th><th>Last done</th></tr></thead><tbody id="dTopics"></tbody></table>
+    </section>
+  </main>
+  <script src="avatars.js"></script>
+  <script src="teacher.js"></script>
+  <script src="t-student.js"></script>
+</body>
+</html>
